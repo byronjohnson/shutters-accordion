@@ -13,12 +13,12 @@ alwaysApply: false
 | `src/shutters-theme.css` | `dist/theme.css` | Optional decorative theme |
 | shutters-site `src/shutters-demo.css` | — | Marketing site layout only (sibling repo) |
 
-Core is theme-less but visually polished. Never put decorative colors in core.
+Core is theme-less but visually polished. Theme styles apply only under `.shutters-theme`. Never put decorative colors in core.
 
 ## Motion (do not revert to max-height)
 
 - `grid-template-rows: 0fr → 1fr` with `transition-behavior: allow-discrete`
-- Opacity on `.shutters-body`, not `.shutters-content`
+- Clip content with overflow — do not fade `.shutters-body` on close
 - `--shutters-animation-easing` (open) vs `--shutters-animation-easing-close`
 
 ## After CSS changes

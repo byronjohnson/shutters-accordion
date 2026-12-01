@@ -2,14 +2,14 @@
 
 > **Do not edit manually.** Run `npm run agent:sync` after structural changes.
 
-**Generated:** 2026-06-27
+**Generated:** 2026-11-30
 
 ## Stack Versions
 
 | Package | Version |
 |---|---|
 | Node (engines) | >=14.0.0 |
-| shutters-accordion | 1.3.1 |
+| shutters-accordion | 2.0.0 |
 | jsdom (dev) | ^26.1.0 |
 | vite (dev) | ^6.3.5 |
 | vitest (dev) | ^3.2.4 |
@@ -20,10 +20,10 @@
 
 | Source | Version |
 |---|---|
-| package.json | 1.3.1 |
-| VERSION | 1.3.1 |
-| shutters-site/index.html (JSON-LD) | 1.3.1 |
-| shutters-site/index.html (badge) | 1.3.1 |
+| package.json | 2.0.0 |
+| VERSION | 2.0.0 |
+| shutters-site/index.html (JSON-LD) | 2.0.0 |
+| shutters-site/index.html (badge) | 2.0.0 |
 
 ## Project Type
 
@@ -41,8 +41,8 @@ Policy enforced by: `npm run verify:vanilla`
 
 ## Gzip Budgets (`npm run size`)
 
-- shutters.es.js: 2320 B
-- shutters.umd.js: 2200 B
+- shutters.es.js: 3600 B
+- shutters.umd.js: 2550 B
 - core.css: 900 B
 - theme.css: 1200 B
 
@@ -90,11 +90,12 @@ npm `homepage`: https://shuttersjs.com/
 |---|---|
 | `container` | `.shutters-accordion` |
 | `animationDuration` | `300` |
-| `animationEasing` | `ease-in-out` |
+| `animationEasing` | `cubic-bezier(0.22, 1, 0.36, 1)` (close defaults to `cubic-bezier(0.4, 0, 0.2, 1)` unless set) |
 | `defaultOpen` | `none` |
 
 ### Methods
 
+- `refresh()`
 - `open()`
 - `close()`
 - `toggle()`
@@ -119,6 +120,7 @@ npm `homepage`: https://shuttersjs.com/
 - `.shutters-header`
 - `.shutters-icon`
 - `.shutters-item`
+- `.shutters-theme`
 - `.shutters-title`
 
 ## CSS Custom Properties
@@ -131,6 +133,7 @@ npm `homepage`: https://shuttersjs.com/
 - `--shutters-divider-color`
 - `--shutters-focus-color`
 - `--shutters-hover-bg`
+- `--shutters-open-bg`
 - `--shutters-padding-x`
 - `--shutters-padding-y`
 - `--shutters-text-color`
@@ -173,8 +176,8 @@ npm `homepage`: https://shuttersjs.com/
 | Category | Count |
 |---|---|
 | Source files | 6 |
-| Public methods | 9 |
-| CSS custom properties | 11 |
-| HTML classes | 8 |
+| Public methods | 10 |
+| CSS custom properties | 12 |
+| HTML classes | 9 |
 | npm scripts | 12 |
 | CI workflows | 2 |

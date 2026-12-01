@@ -8,7 +8,7 @@ export interface ShuttersAccordionOptions {
   container?: string | Element | NodeList | Element[];
   /** Animation duration in milliseconds */
   animationDuration?: number;
-  /** CSS easing function for transitions */
+  /** CSS easing function for open and close. Omit it to keep the stylesheet curves. */
   animationEasing?: string;
   /** Initial open panels: 'none', 'first', 'all', or index array */
   defaultOpen?: 'none' | 'first' | 'all' | number[];
@@ -29,6 +29,8 @@ export declare class ShuttersAccordion {
   isOpen(index: number): boolean;
   openAll(): void;
   closeAll(): void;
+  /** Re-scan headers added or removed after init */
+  refresh(): this;
   on(event: 'shutters:open' | 'shutters:close', callback: (e: ShuttersEvent) => void): this;
   off(event: 'shutters:open' | 'shutters:close', callback: (e: ShuttersEvent) => void): this;
   destroy(): void;

@@ -16,7 +16,8 @@ function optionsFromElement(el) {
 
   const duration = el.getAttribute('data-shutters-duration');
   if (duration != null && duration !== '') {
-    opts.animationDuration = Number(duration);
+    const ms = Number(duration);
+    if (Number.isFinite(ms) && ms >= 0) opts.animationDuration = ms;
   }
 
   const easing = el.getAttribute('data-shutters-easing');
@@ -42,7 +43,13 @@ export function initAll(root = document, defaults = {}) {
   const created = [];
   for (const el of root.querySelectorAll('[data-shutters]')) {
     if (instances.has(el)) continue;
-    const accordion = new ShuttersAccordion({ ...defaults, ...optionsFromElement(el) });
+    let accordion;
+    try {
+      accordion = new ShuttersAccordion({ ...defaults, ...optionsFromElement(el) });
+    } catch (err) {
+      if (!/already initialized/.test(err.message)) throw err;
+      continue;
+    }
     instances.set(el, accordion);
     created.push(accordion);
   }

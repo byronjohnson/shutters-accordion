@@ -43,6 +43,9 @@ describe('ShuttersAccordion', () => {
     expect(header.getAttribute('aria-expanded')).toBe('false');
     expect(header.getAttribute('aria-controls')).toBe(content.id);
     expect(content.id).toBeTruthy();
+    expect(content.hasAttribute('inert')).toBe(true);
+    expect(header.querySelector('.shutters-icon').getAttribute('aria-hidden')).toBe('true');
+    expect(document.getElementById('acc').classList.contains('shutters-ready')).toBe(true);
   });
 
   it('preserves existing content id for aria-controls', () => {
@@ -109,11 +112,78 @@ describe('ShuttersAccordion', () => {
     expect(document.querySelector('.shutters-item').classList.contains('opened')).toBe(true);
   });
 
-  it('destroy removes listeners and timing properties', () => {
+  it('destroy removes listeners, ARIA, and timing overrides', () => {
+    const accordion = new ShuttersAccordion({ container: '#acc', animationEasing: 'ease-out' });
+    const container = document.getElementById('acc');
+    const header = container.querySelector('.shutters-header');
+    let calls = 0;
+    const onOpen = () => { calls += 1; };
+    accordion.on('shutters:open', onOpen);
+    expect(container.style.getPropertyValue('--shutters-animation-easing')).toBe('ease-out');
+    expect(container.style.getPropertyValue('--shutters-animation-easing-close')).toBe('ease-out');
+    accordion.destroy();
+    container.dispatchEvent(new CustomEvent('shutters:open'));
+    expect(calls).toBe(0);
+    expect(container.style.getPropertyValue('--shutters-animation-duration')).toBe('');
+    expect(container.style.getPropertyValue('--shutters-animation-easing')).toBe('');
+    expect(container.style.getPropertyValue('--shutters-animation-easing-close')).toBe('');
+    expect(container.classList.contains('shutters-ready')).toBe(false);
+    expect(header.hasAttribute('role')).toBe(false);
+    expect(header.hasAttribute('aria-expanded')).toBe(false);
+    expect(container.querySelector('.shutters-content').hasAttribute('inert')).toBe(false);
+    expect(container.querySelector('.shutters-content').id).toBe('');
+  });
+
+  it('leaves default timing in CSS', () => {
+    new ShuttersAccordion({ container: '#acc' });
+    const container = document.getElementById('acc');
+    expect(container.style.getPropertyValue('--shutters-animation-duration')).toBe('');
+    expect(container.style.getPropertyValue('--shutters-animation-easing')).toBe('');
+  });
+
+  it('throws when a container is initialized twice', () => {
+    const accordion = new ShuttersAccordion({ container: '#acc' });
+    expect(() => new ShuttersAccordion({ container: '#acc' })).toThrow(/already initialized/);
+    accordion.destroy();
+    expect(() => new ShuttersAccordion({ container: '#acc' })).not.toThrow();
+  });
+
+  it('uses a local index on every container in a group', () => {
+    document.body.innerHTML = accordionHTML({ id: 'a' }) + accordionHTML({ id: 'b' });
+    const accordion = new ShuttersAccordion({ container: '.shutters-accordion' });
+    accordion.open(1);
+    expect(document.querySelector('#a .shutters-item:nth-child(2)').classList.contains('opened')).toBe(true);
+    expect(document.querySelector('#b .shutters-item:nth-child(2)').classList.contains('opened')).toBe(true);
+    expect(document.querySelector('#a .shutters-item').classList.contains('opened')).toBe(false);
+  });
+
+  it('openAll opens every panel when auto-close is on', () => {
+    document.body.innerHTML = accordionHTML({ autoclose: true });
+    const accordion = new ShuttersAccordion({ container: '#acc' });
+    accordion.openAll();
+    const items = document.querySelectorAll('.shutters-item');
+    expect(items[0].classList.contains('opened')).toBe(true);
+    expect(items[1].classList.contains('opened')).toBe(true);
+  });
+
+  it('refresh wires a header added after init', () => {
     const accordion = new ShuttersAccordion({ container: '#acc' });
     const container = document.getElementById('acc');
-    accordion.destroy();
-    expect(container.style.getPropertyValue('--shutters-animation-duration')).toBe('');
+    container.insertAdjacentHTML('beforeend', `
+      <div class="shutters-item">
+        <div class="shutters-header"><span class="shutters-title">Three</span><span class="shutters-icon"></span></div>
+        <div class="shutters-content"><div class="shutters-body"><p>C</p></div></div>
+      </div>
+    `);
+    accordion.refresh();
+    const headers = container.querySelectorAll(':scope > .shutters-item > .shutters-header');
+    expect(headers[2].getAttribute('aria-expanded')).toBe('false');
+    expect(headers[2].querySelector('.shutters-icon').getAttribute('aria-hidden')).toBe('true');
+    headers[1].focus();
+    headers[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement).toBe(headers[2]);
+    accordion.open(2);
+    expect(headers[2].closest('.shutters-item').classList.contains('opened')).toBe(true);
   });
 
   it('ArrowDown moves focus to next header', () => {
@@ -235,6 +305,20 @@ describe('initAll (auto-init)', () => {
     initAll();
     const el = document.getElementById('ease-acc');
     expect(el.style.getPropertyValue('--shutters-animation-easing')).toBe('ease-out');
+    expect(el.style.getPropertyValue('--shutters-animation-easing-close')).toBe('ease-out');
+  });
+
+  it('ignores a non-numeric data-shutters-duration', () => {
+    document.body.innerHTML = `
+      <div data-shutters data-shutters-duration="fast" class="shutters-accordion" id="bad-dur">
+        <div class="shutters-item">
+          <div class="shutters-header"><span class="shutters-title">A</span><span class="shutters-icon"></span></div>
+          <div class="shutters-content"><div class="shutters-body">x</div></div>
+        </div>
+      </div>
+    `;
+    initAll();
+    expect(document.getElementById('bad-dur').style.getPropertyValue('--shutters-animation-duration')).toBe('');
   });
 
   it('reads data-shutters-default-open index list', () => {

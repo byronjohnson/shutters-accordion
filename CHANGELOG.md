@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026-11-30
+
+Major release. The close animation clips opaque content, and a few contracts changed for people already on 1.x.
+
+### Breaking
+
+- **`theme.css` requires `shutters-theme`.** Importing the theme no longer restyles every accordion. Add the class on each container that should use it.
+- **Indexes are per accordion.** When one instance matches several containers, `open(0)` opens the first panel of each container. It no longer counts headers across all of them.
+- **`openAll()` opens every panel**, including on `shutters-autoclose`. Clicks still keep a single panel open. An auto-close `defaultOpen` list keeps only its last index.
+- **Default easing is no longer `ease-in-out`.** Omit `animationEasing` to use the built-in open and close curves. Pass it only when both directions should share one curve.
+- **A second init on the same element throws.** Call `destroy()` before constructing again.
+- **`destroy()` removes the ARIA, generated ids, `inert`, and `on()` listeners** it added.
+
+### Added
+
+- **`refresh()`** — re-read headers added after init and apply ARIA, a hidden icon, and `inert`.
+- **`inert` on closed panels** — links and buttons inside a closed panel are not tabbable.
+- **Readable without JavaScript** — panels stay open until init, then snap to their real state without playing the animation.
+
+### Changed
+
+- **Close motion** — panel content stays opaque and is clipped by the grid row. The close curve starts immediately (`cubic-bezier(0.4, 0, 0.2, 1)`). Theme spacing stays on the content, so it does not jump when a panel shuts.
+- **Chevron icon** — points down when closed and up when open, follows the close curve, and is hidden from assistive tech.
+- **Core hover** tints the header background. Core no longer sets its own font.
+- **Theme fills** — open and hover use different backgrounds. Borders are `#e4e4e4`.
+- A non-numeric `data-shutters-duration` is ignored.
+- ES module gzip budget is 3600 B. UMD is 2550 B. The ES build is about 3.5 KB gzipped.
+
 ## [1.3.1] - 2026-06-27
 
 Patch release — npm metadata and documentation URLs only. No JavaScript, CSS, or API changes. Safe upgrade from 1.3.0.

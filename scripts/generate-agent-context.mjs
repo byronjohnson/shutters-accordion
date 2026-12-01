@@ -179,7 +179,7 @@ function main() {
     '|---|---|',
     '| `container` | `.shutters-accordion` |',
     '| `animationDuration` | `300` |',
-    '| `animationEasing` | `ease-in-out` |',
+    '| `animationEasing` | `cubic-bezier(0.22, 1, 0.36, 1)` (close defaults to `cubic-bezier(0.4, 0, 0.2, 1)` unless set) |',
     '| `defaultOpen` | `none` |',
     '',
     '### Methods',

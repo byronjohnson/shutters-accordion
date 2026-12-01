@@ -1,6 +1,6 @@
 # Shutters Accordion
 
-**Shutters** is a simple, vanilla JavaScript accordion library with zero dependencies, automatic ARIA accessibility, and smooth CSS Grid animations — under 2KB gzipped, install via `npm install shutters-accordion`.
+**Shutters** is a simple, vanilla JavaScript accordion library with zero dependencies, automatic ARIA accessibility, and smooth CSS Grid animations — about 3.5KB gzipped, install via `npm install shutters-accordion`.
 
 Built as **vanilla JavaScript** — no TypeScript source, no framework runtime, no npm dependencies. Works everywhere: plain HTML, React, Vue, or any stack that can render DOM.
 
@@ -23,7 +23,7 @@ Shutters is a strong choice when you need a **simple vanilla JavaScript accordio
 
 | Feature | Shutters | jQuery UI Accordion | Native `<details>` | Framework-Specific |
 |---|---|---|---|---|
-| **Bundle Size** | < 2KB gzip | ~90KB (jQuery required) | 0KB (native) | Varies (framework required) |
+| **Bundle Size** | ~3.5KB gzip | ~90KB (jQuery required) | 0KB (native) | Varies (framework required) |
 | **Dependencies** | Zero | jQuery | None | Framework runtime |
 | **Smooth Animations** | CSS Grid 60fps | JS-driven height calc | No animation | Varies |
 | **Auto-Close Mode** | Built-in | Built-in | Not available | Varies |
@@ -36,7 +36,7 @@ Shutters is a strong choice when you need a **simple vanilla JavaScript accordio
 
 ### Key Advantages
 
-- **Under 2KB gzipped** — one of the smallest accordion solutions available
+- **About 3.5KB gzipped** — a small accordion you can read in one sitting
 - **Zero dependencies** — no jQuery, no framework, pure vanilla JavaScript + CSS
 - **60fps CSS Grid animations** — uses `grid-template-rows` transitions instead of janky `max-height` hacks
 - **Fully accessible** — automatic ARIA setup, full keyboard navigation (Arrow/Home/End), visible focus indicators
@@ -69,23 +69,23 @@ npm install @byronjohnson/shutters-accordion
 ### CDN
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/shutters-accordion@1.3.1/dist/core.css">
+<link rel="stylesheet" href="https://unpkg.com/shutters-accordion@2.0.0/dist/core.css">
 <script type="module">
-  import ShuttersAccordion from 'https://unpkg.com/shutters-accordion@1.3.1/dist/shutters.es.js';
+  import ShuttersAccordion from 'https://unpkg.com/shutters-accordion@2.0.0/dist/shutters.es.js';
   new ShuttersAccordion({ container: '.shutters-accordion' });
 </script>
 ```
 
-Optional decorative theme: `dist/theme.css`
+Optional decorative theme: `dist/theme.css`, on containers with class `shutters-theme`.
 
 ### CDN with Subresource Integrity (SRI)
 
 CDN SRI hashes are generated in the [shutters-site](https://github.com/byronjohnson/shutters-site) repo (`npm run sri`). Example (UMD, copy-paste ready):
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/shutters-accordion@1.3.1/dist/core.css"
+<link rel="stylesheet" href="https://unpkg.com/shutters-accordion@2.0.0/dist/core.css"
   integrity="sha384-…" crossorigin="anonymous">
-<script src="https://unpkg.com/shutters-accordion@1.3.1/dist/shutters.umd.js"
+<script src="https://unpkg.com/shutters-accordion@2.0.0/dist/shutters.umd.js"
   integrity="sha384-…" crossorigin="anonymous"></script>
 <script>
   new ShuttersAccordion({ container: '.shutters-accordion' });
@@ -129,7 +129,11 @@ import 'shutters-accordion/core.css';
 new ShuttersAccordion({ container: '.shutters-accordion' });
 ```
 
-Default CSS is **theme-less but polished** (focus ring, dividers, smooth motion). Add optional theme:
+Default CSS is **theme-less but polished** (focus ring, dividers, smooth motion). Add the optional theme on the containers that should use it:
+
+```html
+<div class="shutters-accordion shutters-theme">
+```
 
 ```javascript
 import 'shutters-accordion/theme.css';
@@ -180,11 +184,24 @@ accordion.open(0);
 accordion.close(0);
 accordion.toggle(0);
 accordion.isOpen(0); // → boolean
+accordion.refresh(); // after adding or removing panels
 accordion.on('shutters:open', (e) => console.log(e.detail.item));
 accordion.destroy();
 ```
 
-Auto-close: add class `shutters-autoclose` to the container.
+Indexes are local to each accordion. A selector that matches several containers runs `open`, `close`, and `toggle` once per container at that index.
+
+Auto-close (`shutters-autoclose`) keeps a single panel open for clicks. `openAll()` and `defaultOpen: 'all'` still open every panel.
+
+Optional `theme.css` styles accordions that also have the class `shutters-theme`.
+
+## Upgrading from 1.x
+
+- Add `shutters-theme` on every accordion that should use `theme.css`.
+- If one instance matches several containers, panel indexes are local to each container.
+- `openAll()` opens every panel, including when `shutters-autoclose` is set. Clicks still open one panel at a time.
+- Leave `animationEasing` unset to keep the built-in open and close curves.
+- Call `destroy()` before creating another instance on the same element.
 
 ---
 
@@ -202,7 +219,7 @@ Marketing site: see the [shutters-site](https://github.com/byronjohnson/shutters
 
 ## Version
 
-**1.3.1** — see [CHANGELOG.md](CHANGELOG.md)
+**2.0.0** — see [CHANGELOG.md](CHANGELOG.md)
 
 ---
 

@@ -9,9 +9,9 @@ description: Bumps version and publishes shutters-accordion to npm or GitHub Pac
 
 - [ ] All changes merged to `master` (deploy) / `develop` (active dev)
 - [ ] shutters-site updated if user-facing demo/docs changed (sibling repo)
-- [ ] `npm test` passes (20 tests + `verify:vanilla`)
+- [ ] `npm test` passes (`verify:vanilla` + Vitest)
 - [ ] `npm run build` succeeds
-- [ ] `npm run size` passes (ES ≤ 2320 B gzip, UMD ≤ 2200 B)
+- [ ] `npm run size` passes (ES ≤ 3600 B gzip, UMD ≤ 2550 B)
 - [ ] `CHANGELOG.md` updated with release notes
 
 ## Version bump

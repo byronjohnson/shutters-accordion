@@ -17,7 +17,7 @@ description: Adds a new public method, event, or constructor option to ShuttersA
 - [ ] Update local `docs/API.md` (via release sync or manually)
 - [ ] Add demo example on https://shuttersjs.com/ (shutters-site) if user-visible
 - [ ] Add entry under `## [Unreleased]` or new version in `CHANGELOG.md`
-- [ ] Run `npm run build && npm run size` — ES gzip must stay ≤ 2320 B
+- [ ] Run `npm run build && npm run size` — ES gzip must stay ≤ 3600 B
 - [ ] Run `npm run agent:sync`
 
 ## Pattern
