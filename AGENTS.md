@@ -11,8 +11,8 @@ Shutters Accordion is a **zero-dependency, framework-agnostic JavaScript accordi
 | **Owner** | Byron Johnson |
 | **License** | MIT |
 | **npm** | `shutters-accordion` |
-| **Version** | See `package.json` (run `npm run agent:sync` for drift report) |
-| **Demo & docs** | https://shuttersjs.com/ |
+| **Version** | **2.0.0** on npm and [GitHub](https://github.com/byronjohnson/shutters-accordion/releases/tag/2.0.0) (2026-11-30). `package.json` and `VERSION` must stay together |
+| **Demo & docs** | https://shuttersjs.com/ (shutters-site depends on `shutters-accordion@^2.0.0`) |
 | **About / FAQ** | https://shuttersjs.com/about/ |
 | **Active branch** | `develop` |
 | **Legacy Pages URL** | https://byronjohnson.github.io/shutters-accordion/demo/ → redirects to shuttersjs.com |
@@ -74,6 +74,22 @@ shutters-site/                    ← sibling repo (not in this workspace path)
 
 **No routing model in the library.** Demo/docs routing lives on shuttersjs.com.
 
+## Current release (2.0.0)
+
+Published to npm and tagged `2.0.0` (no `v` prefix). These contracts are breaking relative to 1.x. Do not revert them.
+
+- **Close motion clips opaque content.** Do not fade `.shutters-body`. The close curve is `cubic-bezier(0.4, 0, 0.2, 1)` and starts immediately. Open is `cubic-bezier(0.22, 1, 0.36, 1)`.
+- **JavaScript writes duration and easing only when the caller passes them.** A passed `animationEasing` sets both directions. Omit it to keep the stylesheet curves.
+- **`theme.css` applies only under `.shutters-theme`.** Tokens live on that class, not `:root`. Theme spacing is child margin inside the clipped row, not padding on `.shutters-body`.
+- **Indexes are per accordion.** A selector that matches several containers delegates `open(n)` to index `n` of each one. Nested headers are ignored.
+- **`openAll()` and `defaultOpen: 'all'` open every panel**, including on `shutters-autoclose`. Clicks still keep one panel open. An auto-close index list keeps only the last index.
+- **`refresh()`** re-reads headers added after init. **Closed panels are `inert`.** A second constructor on the same element throws. `destroy()` removes listeners, generated ids, ARIA, `inert`, timing props, and `on()` subscriptions.
+- **Before JavaScript**, panels stay open (`.shutters-accordion:not(.shutters-ready)`). Init snaps them to the real state without playing the animation.
+- **Icon** is a CSS chevron with `aria-hidden="true"`. Core hover tints the header. Core does not set a font.
+- **Size:** ES about 3.5 KB gzip (budget 3600 B). UMD about 2.4 KB (budget 2550 B). Do not describe the library as under 2 KB.
+
+`docs/` is gitignored. The committed context agents must follow is this file, `.cursor/rules/`, and `.cursor/skills/`.
+
 ---
 
 ## Vanilla JavaScript — Permanent Policy
@@ -98,10 +114,11 @@ Enforced by `npm run verify:vanilla` (runs before tests).
 - **Vanilla JS only** — see policy above; run `npm run verify:vanilla` after structural changes
 - **Zero runtime dependencies** — vanilla JS + CSS only
 - **Never bundle CSS into JS** — consumers import CSS separately (`index.js` imports for Vite build only)
-- **Separate core from theme** — `core.css` = default polished presentation; `theme.css` = optional decorative layer
+- **Separate core from theme** — `core.css` is the polished default. `theme.css` is optional and applies only with class `shutters-theme`
 - **Event delegation** — one `click` + one `keydown` per container, not per header
-- **CSS Grid animation** — `grid-template-rows: 0fr → 1fr`; never `max-height` or JS height measurement
-- **Auto ARIA** — JS sets `role`, `tabindex`, `aria-expanded`, `aria-controls` (+ panel `id` if missing); don't require them in HTML
+- **CSS Grid animation** — `grid-template-rows: 0fr → 1fr`; never `max-height`, JS height measurement, or a close opacity fade
+- **Auto ARIA** — JS sets `role`, `tabindex`, `aria-expanded`, `aria-controls` (+ panel `id` if missing). Closed panels get `inert`. Don't require ARIA in HTML
+- **Indexes are per container** — do not flatten headers across a multi-element selector
 - **No `window.ShuttersAccordion` in ES builds** — UMD only
 - **Accessibility** — visible `:focus-visible`; keyboard: Enter, Space, Arrows, Home, End
 - **Minimal diff** — resist feature creep; keep bundle tiny

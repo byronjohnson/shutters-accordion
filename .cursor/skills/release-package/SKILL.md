@@ -16,13 +16,13 @@ description: Bumps version and publishes shutters-accordion to npm or GitHub Pac
 
 ## Version bump
 
-1. Update `VERSION` file (e.g. `1.3.0`)
+1. Update `VERSION` file (e.g. `2.0.0`)
 2. Run `npm run version:sync` — syncs:
    - `package.json`
    - README CDN pins + version footer
    - `../shutters-site/index.html` + `about/index.html` badges (if sibling exists)
    - Local `docs/QUICKSTART.md`, `docs/API.md`
-3. In **shutters-site**: bump `shutters-accordion` dependency, `npm run sri`, `npm run sync-version`
+3. In **shutters-site**: follow `sync-library-release` — registry dependency (not `file:../shutters`), `npm run sri`, `npm run sync-version`, and align `public/llms.txt` / `public/llms-full.txt`
 4. Run `npm run agent:sync` — verify no version drift in inventory
 
 ## Publish to npm
@@ -43,7 +43,7 @@ git push Github master
 git push Github X.Y.Z
 ```
 
-Tag format: `1.3.0` (no `v` prefix — matches existing tags).
+Tag format: `2.0.0` (no `v` prefix — matches existing tags).
 
 ## GitHub Packages
 

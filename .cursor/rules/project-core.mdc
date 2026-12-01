@@ -13,7 +13,7 @@ Vanilla JS + CSS accordion library. **No framework, no runtime deps.** Node ≥ 
 - Library entry: `index.js` (imports CSS for Vite; re-exports class)
 - CSS mechanics: `src/shutters-core.css`
 - CSS theme: `src/shutters-theme.css`
-- Marketing site: sibling **shutters-site** repo (`file:../shutters` npm dependency — no synced copies)
+- Marketing site: sibling **shutters-site** repo. Production installs `shutters-accordion` from npm. `file:../shutters` is local-only and must not be committed there
 
 ## Hard constraints
 
@@ -22,9 +22,13 @@ Vanilla JS + CSS accordion library. **No framework, no runtime deps.** Node ≥ 
 - Never `import './shutters-core.css'` inside `shutters-core.js`
 - Never set `window.ShuttersAccordion` in ES module code (UMD build handles globals)
 - Event delegation only: one click + one keydown listener per container
-- Animate with CSS Grid `grid-template-rows: 0fr/1fr` — not max-height or scrollHeight JS
-- JS auto-applies ARIA (`role="button"`, `tabindex="0"`, `aria-expanded`, `aria-controls` + panel `id`)
+- Animate with CSS Grid `grid-template-rows: 0fr/1fr` — not max-height, scrollHeight, or a `.shutters-body` opacity fade
+- `theme.css` applies only under `.shutters-theme`. Do not put theme tokens on `:root`
+- Write `--shutters-animation-duration` and easing props only when the caller passed those options
+- Indexes are per container. `openAll()` opens every panel even with `shutters-autoclose`
+- JS auto-applies ARIA (`role="button"`, `tabindex="0"`, `aria-expanded`, `aria-controls` + panel `id`) and `inert` on closed panels
 - Keep `:focus-visible` visible — never `outline: none` without replacement
+- Gzip budgets: ES ≤ 3600 B, UMD ≤ 2550 B. Public size is about 3.5 KB gzip (ES), not under 2 KB
 
 ## After structural changes
 

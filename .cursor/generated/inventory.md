@@ -2,7 +2,7 @@
 
 > **Do not edit manually.** Run `npm run agent:sync` after structural changes.
 
-**Generated:** 2026-11-30
+**Generated:** 2026-12-01
 
 ## Stack Versions
 

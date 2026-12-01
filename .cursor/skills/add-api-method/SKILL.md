@@ -7,7 +7,7 @@ description: Adds a new public method, event, or constructor option to ShuttersA
 
 ## Checklist
 
-- [ ] Read existing patterns in `src/shutters-core.js` (e.g. `open`, `close`, `isOpen`, `on`)
+- [ ] Read existing patterns in `src/shutters-core.js` (e.g. `open`, `close`, `isOpen`, `refresh`, `on`)
 - [ ] Implement method with JSDoc block matching existing style
 - [ ] Wire through internal helpers if needed (`_setState`, `_emit`, `_byIndex`)
 - [ ] Update `src/shutters.d.ts` (copied to `dist/` on build)

@@ -11,10 +11,12 @@ Reference: `src/shutters-core.js` — **vanilla JS only** (see `vanilla-js-only.
 ## Class structure
 
 - Private helpers prefixed `_` (e.g. `_toggle`, `_setState`, `_emit`)
-- Public API: `open`, `close`, `toggle`, `isOpen`, `openAll`, `closeAll`, `on`, `off`, `destroy`
+- Public API: `open`, `close`, `toggle`, `isOpen`, `openAll`, `closeAll`, `refresh`, `on`, `off`, `destroy`
 - Custom events: `shutters:open`, `shutters:close` on container with `detail: { header, item }`
-- Index `_byIndex()` flattens headers across all managed containers in DOM order
-- Init assigns `aria-controls` on headers; auto-generates panel `id` as `sp-{n}` when missing
+- Indexes are local to each container. A multi-container instance delegates `open(n)` to each member. `_ownedHeader` ignores nested accordions
+- Init assigns `aria-controls`, `aria-hidden` on `.shutters-icon`, and `inert` on closed panels. Generated panel ids are `sp-{n}` plus `dataset.shuttersId`
+- A second constructor on the same element throws. `initAll` catches that and continues
+- JS writes duration and easing custom properties only when those options are passed
 
 ## Adding a public method checklist
 
@@ -26,6 +28,7 @@ Reference: `src/shutters-core.js` — **vanilla JS only** (see `vanilla-js-only.
 
 ## Gotchas
 
-- `open()` calls `_closeOthers` when container has `shutters-autoclose`
-- `destroy()` must remove listeners AND inline CSS custom properties on containers
-- Constructor throws if no containers match selector
+- Clicks on `shutters-autoclose` keep one panel open. `openAll()` and `defaultOpen: 'all'` still open every panel. An auto-close `defaultOpen` list keeps only the last index
+- `destroy()` removes listeners, `on()` subscriptions, inline timing props, `shutters-ready`, ARIA, `inert`, and generated ids
+- Constructor throws if no containers match, and if the element is already initialized
+- Without the `shutters-ready` class, CSS keeps every panel open so content is readable before JavaScript
